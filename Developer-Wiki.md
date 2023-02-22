@@ -1,1 +1,2 @@
-Welcome to the neural_prophet wiki!
+This wiki is for development purposes of the NeuralProphet library.
+The user wiki can be found [here](https://neuralprophet.com/contents.html).
