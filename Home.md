@@ -2,6 +2,56 @@
 This wiki is for development purposes of the NeuralProphet library.  
 The user wiki can be found [here](https://neuralprophet.com/contents.html).
 
+
+## Pull requests
+
+### Prefixes for pull requests
+
+All pull requests should have one of the following prefixes:
+* [breaking] Breaking changes, which require user action (e.g. breaking API changes)
+* [major] Major features worth mentioning (e.g. uncertainty prediction)
+* [minor] Minor features which are nice to know about (e.g. add sorting to labels in plots)
+* [fix] Bugfixes (e.g. fix for plots not showing up)
+* [docs] Documentation related changes (e.g. add tutorial for energy dataset)
+* [tests] Tests additions and changes (e.g. add tests for utils)
+* [devops] Github workflows (e.g. add pyright type checking Github action)
+
+Those prefixed are then used to generate the changelog and decide which version number change is necessary for a release.
+
+### Labels for pull requests
+
+Once the development of a new feature is 
+- https://github.com/ourownstory/neural_prophet/labels/status%3A%20blocked
+- https://github.com/ourownstory/neural_prophet/labels/status%3A%20needs%20review
+- https://github.com/ourownstory/neural_prophet/labels/status%3A%20needs%20update
+- https://github.com/ourownstory/neural_prophet/labels/status%3A%20ready
+
+## Issue labels
+
+Issues should always have a type and a priority. Other labels are optional.
+
+**Issue type**
+
+https://github.com/ourownstory/neural_prophet/labels/bug
+https://github.com/ourownstory/neural_prophet/labels/epic
+https://github.com/ourownstory/neural_prophet/labels/task
+(questions should be moved to [discussions](https://github.com/ourownstory/neural_prophet/discussions))
+
+**Priorities**
+
+https://github.com/ourownstory/neural_prophet/labels/P1
+https://github.com/ourownstory/neural_prophet/labels/P2
+https://github.com/ourownstory/neural_prophet/labels/P3
+
+**Getting started**
+
+https://github.com/ourownstory/neural_prophet/labels/good%20first%20issue
+
+**Closed for reason**
+
+https://github.com/ourownstory/neural_prophet/labels/duplicate
+https://github.com/ourownstory/neural_prophet/labels/wontfix
+
 ## Writing documentation
 NeuralProphet uses the Sphinx documentation framework to build the documentation website, which is hosted via Github Pages on [www.neuralprophet.com](http://www.neuralprophet.com).
 
