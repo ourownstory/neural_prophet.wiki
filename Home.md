@@ -3,54 +3,21 @@ This wiki is for development purposes of the NeuralProphet library.
 The user wiki can be found [here](https://neuralprophet.com/contents.html).
 
 
-## Pull requests
+## Contributing Process
+In summary, follow the steps below to make your first contribution. If you want to have more details on every step, check out this [beginner's guide to contributing to a GitHub project](https://akrabat.com/the-beginners-guide-to-contributing-to-a-github-project/#to-sum-up). 
 
-### Prefixes for pull requests
+1. Setup your development environment for NeuralProphet following [this tutorial](https://github.com/ourownstory/neural_prophet/edit/1166-shorten-contributing.md/CONTRIBUTING.md#dev-install) 
+2. Find an issue to work on by filtering on the label https://github.com/ourownstory/neural_prophet/labels/good%20first%20issue. Comment under the issue, you wish to take over to prevent multiple people working on the same issue. 
+3. Pull the latest changes from remote: `git pull upstream main`
+4. Push changes to your fork: `git push origin main`
+5. Create a new branch from main to work on: `git checkout -b BRANCH_NAME`
+6. Make some changes in your local repository 
+7. Stage the changes: `git add -A`
+8. Commit the changes: `git commit -m "DESCRIPTION OF CHANGES"`
+9. Do a pull request: If you visit https://github.com/ourownstory/neural_prophet now, there should be a green button saying "Compare & pull request", click on it and describe the changes you did. Now you only need to wait for a review and respond to any feedback.
 
-All pull requests should have one of the following prefixes:
-* [breaking] Breaking changes, which require user action (e.g. breaking API changes)
-* [major] Major features worth mentioning (e.g. uncertainty prediction)
-* [minor] Minor features which are nice to know about (e.g. add sorting to labels in plots)
-* [fix] Bugfixes (e.g. fix for plots not showing up)
-* [docs] Documentation related changes (e.g. add tutorial for energy dataset)
-* [tests] Tests additions and changes (e.g. add tests for utils)
-* [devops] Github workflows (e.g. add pyright type checking Github action)
+Congratulations, you just contributed your first pull request. For your next issue just follow the steps starting from number 2.
 
-Those prefixed are then used to generate the changelog and decide which version number change is necessary for a release.
-
-### Labels for pull requests
-
-Once the development of a new feature is 
-- https://github.com/ourownstory/neural_prophet/labels/status%3A%20blocked
-- https://github.com/ourownstory/neural_prophet/labels/status%3A%20needs%20review
-- https://github.com/ourownstory/neural_prophet/labels/status%3A%20needs%20update
-- https://github.com/ourownstory/neural_prophet/labels/status%3A%20ready
-
-## Issue labels
-
-Issues should always have a type and a priority. Other labels are optional.
-
-**Issue type**
-
-https://github.com/ourownstory/neural_prophet/labels/bug
-https://github.com/ourownstory/neural_prophet/labels/epic
-https://github.com/ourownstory/neural_prophet/labels/task
-(questions should be moved to [discussions](https://github.com/ourownstory/neural_prophet/discussions))
-
-**Priorities**
-
-https://github.com/ourownstory/neural_prophet/labels/P1
-https://github.com/ourownstory/neural_prophet/labels/P2
-https://github.com/ourownstory/neural_prophet/labels/P3
-
-**Getting started**
-
-https://github.com/ourownstory/neural_prophet/labels/good%20first%20issue
-
-**Closed for reason**
-
-https://github.com/ourownstory/neural_prophet/labels/duplicate
-https://github.com/ourownstory/neural_prophet/labels/wontfix
 
 ## Writing documentation
 NeuralProphet uses the Sphinx documentation framework to build the documentation website, which is hosted via Github Pages on [www.neuralprophet.com](http://www.neuralprophet.com).
@@ -143,32 +110,6 @@ Notes:
 
 5. Commit and push changes to branch `gh-pages`. Changes should be reflected instantly on the [documentation website](http://www.neuralprophet.com).
 
-## Typing
-
-We try to use type annotations across the project to improve code readability and maintainability.
-
-Please follow the official python recommendations for [type hints](https://docs.python.org/3/library/typing.html) and [PEP-484](https://peps.python.org/pep-0484/).
-
-### Postponing the evaluation type annotations and python version
-
-The Postponed Evaluation of Annotations [PEP 563](https://docs.python.org/3/whatsnew/3.7.html#pep-563-postponed-evaluation-of-annotations) provides major benefits for type annotations. To use them with our currently support python versions we must use the following syntax:
-
-```python
-from __future__ import annotations
-```
-
-### Circular imports with type annotations
-
-When using type annotations, you may encounter circular imports. To avoid this, you can use the following pattern based on the [typing.TYPE_CHECKING](https://docs.python.org/3/library/typing.html#typing.TYPE_CHECKING) constant:
-
-```python
-from __future__ import annotations
-from typing import TYPE_CHECKING
-
-# Imports only needed for type checking
-if TYPE_CHECKING:
-    from my_module import MyType
-```
 
 ## Testing and Code Coverage
 
@@ -193,7 +134,6 @@ To locally trigger and output a code coverage report via the commandline, run th
 pytest tests -v --cov=./
 ```
 
-
 ## Continous Integration
 
 We are using Github Actions to setup a CI pipeline. The creation as well as single commits to a pull request trigger the CI pipeline.
@@ -208,6 +148,34 @@ As for Git practices, please follow the steps described at [Swiss Cheese](https:
 
 ### String formatting
 Please use the more readable [f-string formatting style](https://docs.python.org/3/tutorial/inputoutput.html).
+
+
+### Typing
+
+We try to use type annotations across the project to improve code readability and maintainability.
+
+Please follow the official python recommendations for [type hints](https://docs.python.org/3/library/typing.html) and [PEP-484](https://peps.python.org/pep-0484/).
+
+#### Postponing the evaluation type annotations and python version
+
+The Postponed Evaluation of Annotations [PEP 563](https://docs.python.org/3/whatsnew/3.7.html#pep-563-postponed-evaluation-of-annotations) provides major benefits for type annotations. To use them with our currently support python versions we must use the following syntax:
+
+```python
+from __future__ import annotations
+```
+
+### Circular imports with type annotations
+
+When using type annotations, you may encounter circular imports. To avoid this, you can use the following pattern based on the [typing.TYPE_CHECKING](https://docs.python.org/3/library/typing.html#typing.TYPE_CHECKING) constant:
+
+```python
+from __future__ import annotations
+from typing import TYPE_CHECKING
+
+# Imports only needed for type checking
+if TYPE_CHECKING:
+    from my_module import MyType
+```
 
 ## Tips for Windows User:
 To contribute to NeuralProphet from Windows install WSL to run Linux terminal in Windows.
