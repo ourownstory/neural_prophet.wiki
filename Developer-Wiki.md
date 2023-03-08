@@ -1,9 +1,8 @@
-# Developer Wiki
 This wiki is for development purposes of the NeuralProphet library.  
-The user wiki can be found [here](https://neuralprophet.com/contents.html).
+The user documentation can be found [here](https://neuralprophet.com/contents.html).
 
 
-## Contributing Process
+# Contributing Process
 In summary, follow the steps below to make your first contribution. If you want to have more details on every step, check out this [beginner's guide to contributing to a GitHub project](https://akrabat.com/the-beginners-guide-to-contributing-to-a-github-project/#to-sum-up). 
 
 1. Setup your development environment for NeuralProphet following [this tutorial](https://github.com/ourownstory/neural_prophet/edit/1166-shorten-contributing.md/CONTRIBUTING.md#dev-install) 
@@ -20,12 +19,12 @@ In summary, follow the steps below to make your first contribution. If you want 
 Congratulations, you just contributed your first pull request. For your next issue just follow the steps starting from number 2.
 
 
-## Writing documentation
+# Writing documentation
 NeuralProphet uses the Sphinx documentation framework to build the documentation website, which is hosted via Github Pages on [www.neuralprophet.com](http://www.neuralprophet.com).
 
 The documentation's source is enclosed in the docs folder. Whereas the `main` branch only contains the basic source files, the branch `gh-pages` entails the build data (with folders `docs/html` and `docs/doctrees`) and is used for deployment.
 
-### Docstring
+## Docstring
 
 Docstrings need to be formatted according to [NumPy Style](https://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_numpy.html#example-numpy) in order to display their API reference correctly using Spinx. 
 Please refer to [Pandas Docstring Guide](https://pandas.pydata.org/pandas-docs/stable/development/contributing_docstring.html#) for best practices.
@@ -39,7 +38,7 @@ pydocstyle --convention=numpy path/my_file.py
 (You may need to install the tool first. On Linux: `sudo apt install pydocstyle`.)
 
 
-#### Example 
+### Example 
 See how Pandas does this for `melt` in their [melt documentation page](https://pandas.pydata.org/docs/reference/api/pandas.melt.html) and how it looks in the [melt docstring](https://github.com/pandas-dev/pandas/blob/v1.4.1/pandas/core/shared_docs.py#L153).
 
 Docstring architecture sample:
@@ -79,7 +78,7 @@ def return_first_elements(n=5):
     return self.iloc[:n]
 ```
 
-### Tutorials: Editing existing and adding new
+## Tutorials: Editing existing and adding new
 The Jupyter notebooks located inside `tutorials/` are rendered using the Sphinx `nblink` package. 
 
 When you add a new tutorial notebook, please add the tutorial file to the respective section inside `docs/source/contents.rst`.
@@ -91,7 +90,7 @@ python3 docs/check_nblink_files.py
 ```
 In case you changed the name of an existing tutorial please follow the same steps outlined above.
 
-### Building documentation
+## Building documentation
 To build the documentation:
 
 1. Build and install NeuralProphet as described [above](#dev-install).
@@ -112,7 +111,7 @@ Notes:
 5. Commit and push changes to branch `gh-pages`. Changes should be reflected instantly on the [documentation website](http://www.neuralprophet.com).
 
 
-## Testing and Code Coverage
+# Testing and Code Coverage
 
 We are using `PyTest` to run tests within our projects. All tests can be found in `tests/` directory. 
 
@@ -135,23 +134,23 @@ To locally trigger and output a code coverage report via the commandline, run th
 pytest tests -v --cov=./
 ```
 
-## Continous Integration
+# Continous Integration
 
 We are using Github Actions to setup a CI pipeline. The creation as well as single commits to a pull request trigger the CI pipeline.
 
 Currently there is one workflow called `.github/worklfows/ci.yml` to trigger testing, create code coverage reports via [pytest-cov](https://pypi.org/project/pytest-cov/) and subsequently uploading reports via [codecov](https://app.codecov.io/gh/ourownstory/neural_prophet) for the major OS systems (Linux, Mac, Windows).
 
 
-## Style
+# Style
 We deploy Black, the uncompromising code formatter, so there is no need to worry about style. Beyond that, where reasonable, for example for docstrings, we follow the [Google Python Style Guide](http://google.github.io/styleguide/pyguide.html)
 
 As for Git practices, please follow the steps described at [Swiss Cheese](https://github.com/ourownstory/swiss-cheese/blob/master/git_best_practices.md) for how to git-rebase-squash when working on a forked repo. (Update: all PR are now squashed, so you can skip this step, but it's still good to know.)
 
-### String formatting
+## String formatting
 Please use the more readable [f-string formatting style](https://docs.python.org/3/tutorial/inputoutput.html).
 
 
-### Typing
+## Typing
 
 We try to use type annotations across the project to improve code readability and maintainability.
 
@@ -165,7 +164,7 @@ The Postponed Evaluation of Annotations [PEP 563](https://docs.python.org/3/what
 from __future__ import annotations
 ```
 
-### Circular imports with type annotations
+## Circular imports with type annotations
 
 When using type annotations, you may encounter circular imports. To avoid this, you can use the following pattern based on the [typing.TYPE_CHECKING](https://docs.python.org/3/library/typing.html#typing.TYPE_CHECKING) constant:
 
@@ -178,7 +177,7 @@ if TYPE_CHECKING:
     from my_module import MyType
 ```
 
-## Tips for Windows User:
+# Tips for Windows User:
 To contribute to NeuralProphet from Windows install WSL to run Linux terminal in Windows.
 
 1.Install WSL2.
