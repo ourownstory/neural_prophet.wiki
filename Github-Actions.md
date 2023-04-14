@@ -1,12 +1,24 @@
 # Linters
 
-https://github.com/ourownstory/neural_prophet/actions/workflows/linters.yml
+[Linters workflow](https://github.com/ourownstory/neural_prophet/actions/workflows/linters.yml)
+[Configuration file](https://github.com/ourownstory/neural_prophet/blob/main/.github/workflows/linters.yml)
 
+- black: Code formatting
+- isort: Import sorting and unused imports
+- flake8: PEP8 code style checks
+- pyright: Type checking
 
 # Tests
 
-https://github.com/ourownstory/neural_prophet/actions/workflows/ci.yml
+[Tests workflow](https://github.com/ourownstory/neural_prophet/actions/workflows/ci.yml)
+[Configuration file](https://github.com/ourownstory/neural_prophet/blob/main/.github/workflows/ci.yml)
 
+- Pytest: Run the unit and integration tests for all operating systems (Linux, macOS, Windows) and the latest and oldest python versions, resulting in overall 6 test runs
 
 
 # Metrics
+
+
+# CodeQL
+
+CodeQL is a Github service with checks for vulnerabilities, read more at their [website](https://codeql.github.com/).
