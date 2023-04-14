@@ -21,6 +21,10 @@
 
 # Metrics
 
+[Tests workflow](https://github.com/ourownstory/neural_prophet/actions/workflows/metrics.yml)
+[Configuration file](https://github.com/ourownstory/neural_prophet/blob/main/.github/workflows/metrics.yml)
+
+
 
 # CodeQL
 
