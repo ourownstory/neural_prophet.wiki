@@ -1,3 +1,5 @@
+[Github actions documentation](https://docs.github.com/en/actions)
+
 # Linters
 
 [Linters workflow](https://github.com/ourownstory/neural_prophet/actions/workflows/linters.yml)
