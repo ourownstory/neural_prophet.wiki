@@ -14,6 +14,7 @@
 [Configuration file](https://github.com/ourownstory/neural_prophet/blob/main/.github/workflows/ci.yml)
 
 - Pytest: Run the unit and integration tests for all operating systems (Linux, macOS, Windows) and the latest and oldest python versions, resulting in overall 6 test runs
+- Docs: Build the documentation with Sphinx to make sure it does not fail (requires special pandoc image)
 
 
 # Metrics
