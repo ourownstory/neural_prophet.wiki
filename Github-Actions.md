@@ -2,7 +2,7 @@
 
 # Linters
 
-[Linters workflow](https://github.com/ourownstory/neural_prophet/actions/workflows/linters.yml)
+[Linters workflow](https://github.com/ourownstory/neural_prophet/actions/workflows/linters.yml) | 
 [Configuration file](https://github.com/ourownstory/neural_prophet/blob/main/.github/workflows/linters.yml)
 
 - black: Code formatting
@@ -12,7 +12,7 @@
 
 # Tests
 
-[Tests workflow](https://github.com/ourownstory/neural_prophet/actions/workflows/ci.yml)
+[Tests workflow](https://github.com/ourownstory/neural_prophet/actions/workflows/ci.yml) | 
 [Configuration file](https://github.com/ourownstory/neural_prophet/blob/main/.github/workflows/ci.yml)
 
 - Pytest: Run the unit and integration tests for all operating systems (Linux, macOS, Windows) and the latest and oldest python versions, resulting in overall 6 test runs
@@ -21,7 +21,7 @@
 
 # Metrics
 
-[Metrics workflow](https://github.com/ourownstory/neural_prophet/actions/workflows/metrics.yml), 
+[Metrics workflow](https://github.com/ourownstory/neural_prophet/actions/workflows/metrics.yml) | 
 [Configuration file](https://github.com/ourownstory/neural_prophet/blob/main/.github/workflows/metrics.yml)
 
 
