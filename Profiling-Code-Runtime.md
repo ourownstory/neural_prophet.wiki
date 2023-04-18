@@ -53,13 +53,14 @@ One possible model configuration (single or panel time series) to be profiled:
 ![100_LBA](https://user-images.githubusercontent.com/82533075/232341702-8faff543-ca6e-4288-92cd-77a2833c838c.svg)
 
 ### Findings
-*Runtime increases linearly with number of time series added to the dataset (as of now, April 16, 2023). 
+* Runtime increases linearly with number of time series added to the dataset (as of now, April 16, 2023). 
 * `TimeDataset` and its subfunctions are slow
 * `drop_nan_after_init` is always called, even without specifying `drop_missing=True`
-* Consider vectorization whenever there is `for df_name, df in df.groupby('ID')` in `m.fit()` and `m.predict()`
+* Consider vectorization (or multiprocessing?) whenever there is `for df_name, df in df.groupby('ID')` in `m.fit()` and `m.predict()`
 * Consider `FastTensorDataloaders` instead of pytorch `Dataloader` https://towardsdatascience.com/better-data-loading-20x-pytorch-speed-up-for-tabular-data-e264b9e34352
 * regardless of normalization type selected (`'global'` or `'local'`), we always compute both normalization params
 * `pd.concat()` in `m.predict()` is very slow for large datasets
 *  TimeNet covariates are more time consuming than AR net. They are called one after another. Vectorize?
 * Understand `num_workers=` parameter, as the max number of CPU cores does not seem to be the best choice in all cases
 * preprocessing for large datasets takes a long time, reason unknown 
+* Implement Ray Lightning? https://speakerdeck.com/anyscale/faster-time-series-forecasting-using-ray-and-anyscale 
