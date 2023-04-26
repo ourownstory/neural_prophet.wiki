@@ -91,24 +91,27 @@ python3 docs/check_nblink_files.py
 In case you changed the name of an existing tutorial please follow the same steps outlined above.
 
 ## Building documentation
-To build the documentation:
+To build the documentation and publish the new website
 
-1. Build and install NeuralProphet as described [above](#dev-install).
+1. Remove branch protection from `website` branch (allow force push and do not require any reviews)
 
-2. Create a new branch and perform respective documentation changes. 
+2. Update `website` branch to `main`
+    - `git fetch`  make sure you’ve got the latest main branch version locally
+    - `git checkout website` go into website branch
+    - Variant 1 (try first)
+        - `git merge origin/main`
+        - `git push origin website`
+    - Variant 2
+        - `git reset --hard origin/main` reset website branch to main branch (meaning all changes of main go into website, changes in website would get lost, but there should be none)
+        - `git push origin website -f` -f means force, meaning override the website branch also on github (origin)
 
-3. Create PR to merge new branch into main.
-
-4. After merge: Checkout `gh-pages`, navigate to `cd docs\` and generate the documentation HTML files. The generated files will be in `docs/build/html`.
-
-```bash
-make html
-```
-
-Notes:
-* If you get an error that involves `Pandoc not found` - install pandoc manually on your operating system. For linux: `sudo apt install pandoc`
-
-5. Commit and push changes to branch `gh-pages`. Changes should be reflected instantly on the [documentation website](http://www.neuralprophet.com).
+3. GitHub action automatically publishes the new website
+    - [GitHub action config](https://github.com/ourownstory/neural_prophet/blob/website/.github/workflows/website.yml) for website
+    - Website is built with sphinx and pandox, locally with `sphinx-build docs/source _site` (or shortly with `make html` in the docs folder and then `open html/index.html`). For that you need to install:
+        - `poetry install --with=docs`
+        - `brew install pandoc`
+    - Hosting is done with Github pages
+    - Changes should be reflected instantly on the [documentation website](http://www.neuralprophet.com).
 
 
 # Testing and Code Coverage
