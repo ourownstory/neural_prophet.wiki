@@ -201,3 +201,36 @@ pip install <name>
 Notes: 
 - To install NeuralProphet in dev mode, create a venv using the Linux terminal on the subsystem drive (not the mount).
 - For any statement error try using sudo and --user which will then allow administrator access to perform the action.
+
+# Releasing
+## Release on Pypi
+1. Create release branch from main (latest version) with `git checkout -b release/x.y.z`
+2. Update version number in project (currently in `pyproject.toml`), set it to `x.y.z`
+3. Stage and commit changes, `git commit -m “bump version number to x.y.z"`
+4. Upload changes `git push`
+5. Set token (only first time)
+    1. For test.pypi: `poetry config pypi-token.test-pypi <your-test-pypi-token>` → doesn't work yet
+    2. For pypi: `poetry config pypi-token.pypi <you-pypi-token>`
+6. Build and publish with poetry `poetry publish --build`
+7. On Github create pull request from `release/x.y.z` to `main` (to update version number in main too)
+8. Create a git tag after the pull request is merged
+    1. Update local directory `git checkout main` and `git pull`
+    2. Create a git tag with `git tag x.y.z`
+    3. Upload the git tag with `git push --tags`
+9. [Create a release on Github](https://github.com/ourownstory/neural_prophet/releases/new)
+    1. Click on `Choose a tag` and select `x.y.z`
+    2. Name it with `Release x.y.z` or `Beta x.y.z`
+    3. Auto generate release notes (button on the right side)
+    4. Clean up the release notes and group them
+    5. Set as `pre-release` or `latest release` depending on the type
+    6. Publish the release
+10. Make an announcement of the release in Slack
+
+## Test the release
+Install neuralprophet in an empty environment and check if everything works 
+1. `poetry init`
+2. `poetry shell`
+3. `poetry add neuralprophet==x.y.z
+
+## Housekeeping
+Close the [milestone](https://github.com/ourownstory/neural_prophet/milestones) 
