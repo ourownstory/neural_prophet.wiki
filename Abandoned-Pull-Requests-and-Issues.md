@@ -5,3 +5,4 @@ Feel free to raise a new issue if you want to continue one of those topics.
 * Logistic Growth https://github.com/ourownstory/neural_prophet/pull/230
 * Regularization notebook: https://github.com/ourownstory/neural_prophet/pull/432
 * Classification wrapper v2: https://github.com/ourownstory/neural_prophet/pull/645
+* Bottlenecks: https://github.com/ourownstory/neural_prophet/pull/1167
