@@ -209,8 +209,8 @@ Notes:
 3. Stage and commit changes, `git commit -m “bump version number to x.y.z"`
 4. Upload changes `git push`
 5. Set token (only first time)
-    1. For test.pypi: `poetry config pypi-token.test-pypi <your-test-pypi-token>` → doesn't work yet
-    2. For pypi: `poetry config pypi-token.pypi <you-pypi-token>`
+    1. (For test.pypi: `poetry config pypi-token.test-pypi <your-test-pypi-token>` → doesn't work yet)
+    2. For pypi: `poetry config pypi-token.pypi <you-pypi-token>` (get your token from https://pypi.org/manage/account/token/)
 6. Build and publish with poetry `poetry publish --build`
 7. On Github create pull request from `release/x.y.z` to `main` (to update version number in main too)
 8. Create a git tag after the pull request is merged
