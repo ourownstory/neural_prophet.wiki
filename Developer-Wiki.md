@@ -228,9 +228,16 @@ Notes:
 
 ## Test the release
 Install neuralprophet in an empty environment and check if everything works 
+
+Create environment with poetry
 1. `poetry init`
 2. `poetry shell`
 3. `poetry add neuralprophet==x.y.z`
+
+Create environment with venv
+1. `python3.9 -m venv .venv`
+2. `source .venv/bin/activate`
+3. `pip install neuralprophet==x.y.z`
 
 ## Housekeeping
 Close the [milestone](https://github.com/ourownstory/neural_prophet/milestones) 
