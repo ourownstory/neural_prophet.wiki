@@ -230,7 +230,7 @@ Notes:
 Install neuralprophet in an empty environment and check if everything works 
 1. `poetry init`
 2. `poetry shell`
-3. `poetry add neuralprophet==x.y.z
+3. `poetry add neuralprophet==x.y.z`
 
 ## Housekeeping
 Close the [milestone](https://github.com/ourownstory/neural_prophet/milestones) 
