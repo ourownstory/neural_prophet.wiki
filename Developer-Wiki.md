@@ -106,6 +106,8 @@ To build the documentation and publish the new website
         - `git push origin website -f` -f means force, meaning override the website branch also on github (origin)
 
 3. GitHub action automatically publishes the new website
+
+### For local testing
     - [GitHub action config](https://github.com/ourownstory/neural_prophet/blob/website/.github/workflows/website.yml) for website
     - Website is built with sphinx and pandox, locally with `sphinx-build docs/source _site` (or shortly with `make html` in the docs folder and then `open html/index.html`). For that you need to install:
         - `poetry install --with=docs`
