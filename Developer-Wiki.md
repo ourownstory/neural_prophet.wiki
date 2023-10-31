@@ -108,13 +108,12 @@ To build the documentation and publish the new website
 3. GitHub action automatically publishes the new website
 
 ### For local testing
-
-    - [GitHub action config](https://github.com/ourownstory/neural_prophet/blob/website/.github/workflows/website.yml) for website
-    - Website is built with sphinx and pandox, locally with `sphinx-build docs/source _site` (or shortly with `make html` in the docs folder and then `open html/index.html`). For that you need to install:
-        - `poetry install --with=docs`
-        - `brew install pandoc`
-    - Hosting is done with Github pages
-    - Changes should be reflected instantly on the [documentation website](http://www.neuralprophet.com).
+* [GitHub action config](https://github.com/ourownstory/neural_prophet/blob/website/.github/workflows/website.yml) for website
+* Website is built with sphinx and pandox, locally with `sphinx-build docs/source _site` (or shortly with `make html` in the docs folder and then `open html/index.html`). For that you need to install:
+   * `poetry install --with=docs`
+   * `brew install pandoc`
+* Hosting is done with Github pages
+* Changes should be reflected instantly on the [documentation website](http://www.neuralprophet.com).
 
 
 # Testing and Code Coverage
