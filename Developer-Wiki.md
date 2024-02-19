@@ -78,11 +78,6 @@ def return_first_elements(n=5):
     return self.iloc[:n]
 ```
 
-#### [deprecated] Editing existing and adding new tutorials
-The Jupyter notebooks located inside `tutorials/` are rendered using the Sphinx `nblink` package. 
-When you add a new tutorial notebook, please add the tutorial file to the respective section inside `docs/source/contents.rst`.
-Next, automatically generate the corresponding `.nblink` files by running this command: `python3 docs/check_nblink_files.py`. 
-In case you changed the name of an existing tutorial please follow the same steps outlined above.
 
 ## Building documentation
 To build the documentation and publish the new website
@@ -109,6 +104,12 @@ To build the documentation and publish the new website
 * Hosting is done with Github pages
 * Changes should be reflected instantly on the [documentation website](http://www.neuralprophet.com).
 
+
+#### [deprecated] Editing existing and adding new tutorials
+The Jupyter notebooks located inside `tutorials/` are rendered using the Sphinx `nblink` package. 
+When you add a new tutorial notebook, please add the tutorial file to the respective section inside `docs/source/contents.rst`.
+Next, automatically generate the corresponding `.nblink` files by running this command: `python3 docs/check_nblink_files.py`. 
+In case you changed the name of an existing tutorial please follow the same steps outlined above.
 
 # Testing and Code Coverage
 
