@@ -79,6 +79,14 @@ def return_first_elements(n=5):
 ```
 
 
+## Notebooks: Adding new tutorials (or renaming existing)
+
+All Jupyter notebooks should be located inside `docs/source/` subfolders `tutorials` and `how-to-guides`. 
+When you add a new tutorial notebook, please add the new tutorial file names to the `index.rst` file inside `docs/source/how-to-guides/` or `docs/source/tutorials/`, respectively. Follow Sphinx restructured text syntax.
+
+They are then auto-rendered using the Sphinx extension `nbsphinx` to html files in the documentation website. 
+
+
 ## Building documentation
 To build the documentation and publish the new website
 
@@ -103,14 +111,6 @@ To build the documentation and publish the new website
    * `brew install pandoc`
 * Hosting is done with Github pages
 * Changes should be reflected instantly on the [documentation website](http://www.neuralprophet.com).
-
-
-### Editing existing and adding new tutorials
-
-All Jupyter notebooks should be located inside `docs/source/` subfolders `tutorials` and `how-to-guides`. 
-When you add a new tutorial notebook, please add the new tutorial file names to the `index.rst` file inside `docs/source/how-to-guides/` or `docs/source/tutorials/`, respectively. Follow Sphinx restructured text syntax.
-
-They are then auto-rendered using the Sphinx extension `nbsphinx` to html files in the documentation website. 
 
 
 # Testing and Code Coverage
